@@ -1,0 +1,13 @@
+id,date,item,type,quantity,employee_id
+tp001,2026-12-01,Oil,purchased,100,E01
+tp002,2026-12-01,Oil,dispatched,20,E02
+tp003,2026-12-01,Oil,wasted,5,E01
+tp004,2026-12-01,Buns,purchased,0,E03
+tp005,2026-12-01,Buns,dispatched,30,E02
+tp006,2026-12-02,Oil,dispatched,40,E01
+tp007,2026-12-02,Oil,wasted,15,E01
+tp008,2026-12-02,Buns,dispatched,40,E03
+tp009,2026-12-02,Cheese,purchased,100,E02
+tp010,2026-12-03,Cheese,dispatched,30,E01
+tp010,2026-12-03,Cheese,dispatched,30,E01
+tp012,2026-12-03,Oil,wasted,10,E02
