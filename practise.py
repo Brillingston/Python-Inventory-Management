@@ -176,6 +176,33 @@ class inventory:
 
         return stock_summary
 
+    def export_stock_snapshot(self, stock_summary):
+        with open("stock_snapshot.csv", "w", newline="") as file:
+            writer = csv.writer(file)
+
+            writer.writerow([
+                "Item",
+                "Opening Stock",
+                "Incoming",
+                "Outgoing",
+                "Expected Stock",
+                "Physical Stock",
+                "Difference"
+            ])
+
+            for item, data in stock_summary.items():
+                writer.writerow([
+                    item,
+                    data["opening"],
+                    data["incoming"],
+                    data["outgoing"],
+                    data["expected"],
+                    data["physical"],
+                    data["difference"]
+                ])
+
+        print("Stock snapshot exported successfully.")
+        logging.info("Stock snapshot exported successfully")
 
     def mismatch_check(self, stock_summary):
         logging.info("Stock mismatch checking started")
@@ -531,6 +558,7 @@ if invent.readfile() and invent.read_stock_info():
 
     invent.validate_data()
     stock_summary = invent.calculate_stock()
+    invent.export_stock_snapshot(stock_summary)
     invent.mismatch_check(stock_summary)
     invent.check_missing_transactions()
     invent.detect_unusual_consumption()
