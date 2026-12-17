@@ -1,0 +1,4 @@
+Item,Opening Stock,Incoming,Outgoing,Expected Stock,Physical Stock,Difference
+Oil,100.0,100.0,90.0,110.0,90.0,20.0
+Buns,200.0,0.0,70.0,130.0,130.0,0.0
+Cheese,50.0,100.0,30.0,120.0,20.0,100.0

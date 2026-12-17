@@ -1,17 +1,24 @@
 import csv
 import math
 import logging
-from datetime import datetime
+import os
 import sys
-sys.stdout = open("inventory_output.txt", "w")
+from pathlib import Path
+from datetime import datetime
 
+# Docker volume / local data directory
+DATA_DIR = Path(os.getenv("DATA_DIR", "."))
+DATA_DIR.mkdir(parents=True, exist_ok=True)
 
+# Save application output
+sys.stdout = open(DATA_DIR / "inventory_output.txt", "w", encoding="utf-8")
+
+# Configure logging
 logging.basicConfig(
-    filename="inventory.log",
+    filename=str(DATA_DIR / "inventory.log"),
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s"
 )
-
 
 class inventory:
 
@@ -179,7 +186,7 @@ class inventory:
         return stock_summary
 
     def export_stock_snapshot(self, stock_summary):
-        with open("stock_snapshot.csv", "w", newline="") as file:
+        with open(DATA_DIR / "stock_snapshot.csv", "w", newline="") as file:
             writer = csv.writer(file)
 
             writer.writerow([
@@ -555,7 +562,7 @@ class inventory:
     def export_final_report(self, stock_summary):
         import csv
 
-        with open("final_inventory_report.csv", "w", newline="") as file:
+        with open(DATA_DIR / "final_inventory_report.csv", "w", newline="") as file:
             writer = csv.writer(file)
 
             writer.writerow([
@@ -584,7 +591,17 @@ class inventory:
 
 
 
-invent = inventory("transactions.csv", "stock_details.csv")
+transactions_file = os.getenv(
+    "TRANSACTIONS_FILE",
+    str(DATA_DIR / "transactions.csv")
+)
+
+stock_file = os.getenv(
+    "STOCK_FILE",
+    str(DATA_DIR / "stock_details.csv")
+)
+
+invent = inventory(transactions_file, stock_file)
 
 
 logging.info("Inventory checking process started")

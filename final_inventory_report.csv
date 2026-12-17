@@ -1,0 +1,4 @@
+Item,Expected Stock,Physical Stock,Difference,Status
+Oil,110.0,90.0,20.0,Mismatch
+Buns,130.0,130.0,0.0,Matched
+Cheese,120.0,20.0,100.0,Mismatch
