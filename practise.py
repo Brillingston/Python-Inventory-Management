@@ -507,7 +507,7 @@ class inventory:
     def generate_report(self, stock_summary):
         logging.info("Final inventory report generation started")
 
-        print("\n========== FINAL STOCK REPORT - VALIDATION ==========")
+        print("\n========== FINAL STOCK REPORT - VALIDATION & AUDIT ==========")
 
         for item, s in stock_summary.items():
 
