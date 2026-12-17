@@ -478,7 +478,7 @@ class inventory:
     def generate_report(self, stock_summary):
         logging.info("Final inventory report generation started")
 
-        print("\nFinal inventory report")
+        print("\n========== FINAL STOCK REPORT ==========")
 
         for item, s in stock_summary.items():
 
@@ -523,6 +523,38 @@ class inventory:
 
 
 
+    def export_final_report(self, stock_summary):
+        import csv
+
+        with open("final_inventory_report.csv", "w", newline="") as file:
+            writer = csv.writer(file)
+
+            writer.writerow([
+                "Item",
+                "Expected Stock",
+                "Physical Stock",
+                "Difference",
+                "Status"
+            ])
+
+            for item, details in stock_summary.items():
+                expected = details["expected"]
+                physical = details["physical"]
+                difference = details["difference"]
+
+                status = "Matched" if difference == 0 else "Mismatch"
+
+                writer.writerow([
+                    item,
+                    expected,
+                    physical,
+                    difference,
+                    status
+                ])
+
+
+
+
 invent = inventory("transactions.csv", "stock_details.csv")
 
 
@@ -537,6 +569,7 @@ if invent.readfile() and invent.read_stock_info():
     invent.employee_consumption_analysis()
     invent.stock_depletion_analysis(stock_summary)
     invent.generate_report(stock_summary)
+    invent.export_final_report(stock_summary)
     logging.info("Inventory checking process completed successfully")
 else:
     logging.critical(
