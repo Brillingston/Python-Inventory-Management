@@ -103,6 +103,8 @@ class inventory:
                     f"Duplicate transaction detected: {transaction_id}"
                 )
                 continue
+            
+            seen_ids.append(transaction_id)
 
             t["id"] = transaction_id
             t["item"] = item
